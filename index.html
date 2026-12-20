@@ -3,1256 +3,532 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AnimaaG — Software, Apps, Websites & Digital Tools</title>
-
-<meta name="description" content="AnimaaG creates practical software, Android applications, web tools, games.Turning ideas into interactive digital experiences.">
-<meta name="keywords" content="AnimaaG, apps, websites, games, Android apps, web development, game development, software">
+<meta name="description" content="AnimaaG creates practical software, Android apps, websites, games and digital tools.">
 <meta name="author" content="AnimaaG">
-
+<meta name="theme-color" content="#101010">
 <meta property="og:title" content="AnimaaG — Software, Apps & Digital Tools">
 <meta property="og:description" content="Practical software, applications and digital tools created by AnimaaG.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://animaag.github.io/">
-
-<meta name="theme-color" content="#080b12">
-
+<link rel="preload" href="Assets/bg.png" as="image">
 <style>
-   @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@500;700;800&display=swap');
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+    --paper:#f5f3ef; --ink:#101010; --lavender:#d8c5aa;
+    --accent:#d6b58c; --muted:#b9b7b3;
+    --ease:cubic-bezier(.22,1,.36,1);
 }
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background:
-        radial-gradient(circle at 8% 5%, rgba(59,130,246,.14), transparent 25%),
-        radial-gradient(circle at 92% 35%, rgba(139,92,246,.10), transparent 25%),
-        #080b12;
-    color: #f8fafc;
-    line-height: 1.5;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: min(1040px, calc(100% - 32px));
-    margin: auto;
-}
-
-/* HEADER */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(8,11,18,.86);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-}
-
-.header-inner {
-    min-height: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -.4px;
-}
-
-.brand img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    color: #9ca8bb;
-    font-size: 13px;
-}
-
-.nav-links a {
-    transition: .2s ease;
-}
-
-.nav-links a:hover {
-    color: #fff;
-}
-
-.email {
-    color: #cbd5e1;
-    font-size: 13px;
-    transition: .2s ease;
-}
-
-.email:hover {
-    color: #60a5fa;
-}
-
-/* HERO */
-
-.hero {
-    padding: 72px 0 55px;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.3fr .7fr;
-    align-items: center;
-    gap: 55px;
-}
-
-.hero-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #8fbaff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 17px;
-}
-
-.hero-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 12px rgba(74,222,128,.8);
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 67px);
-    line-height: 1;
-    letter-spacing: -3px;
-    margin-bottom: 19px;
-}
-
-.gradient {
-    background: linear-gradient(90deg,#60a5fa,#8b5cf6,#d946ef);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.hero-text {
-    max-width: 620px;
-    color: #9ca8bb;
-    font-size: 17px;
-}
-
-.hero-logo-box {
-    display: flex;
-    justify-content: center;
-}
-
-.hero-logo-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-}
-
-.hero-connect {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.hero-connect-title {
-    color: #f8fafc;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.hero-connect .social-icons {
-    display: flex;
-    gap: 8px;
-}
-
-.hero-connect .social-link {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-}
-
-.hero-connect .social-link svg {
-    width: 18px;
-    height: 18px;
-}
-
-.hero-logo-box img {
-    width: 185px;
-    height: 185px;
-    object-fit: contain;
-    filter: drop-shadow(0 20px 45px rgba(59,130,246,.25));
-}
-
-.hero-logo-box img {
-    width: 185px;
-    height: 185px;
-    object-fit: contain;
-    filter: drop-shadow(0 20px 45px rgba(59,130,246,.25));
-}
-
-/* SECTION */
-
-section {
-    padding: 52px 0;
-}
-
-.section-title {
-    margin-bottom: 23px;
-}
-
-.section-label {
-    color: #60a5fa;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-}
-
-.section-title h2 {
-    font-size: 31px;
-    letter-spacing: -1px;
-}
-
-/* ABOUT */
-
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { margin:0; font:16px/1.6 Arial,Helvetica,sans-serif; color:var(--paper); background:var(--ink); overflow-x:clip; }
+h1,h2,h3,p { margin:0; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+[hidden] { display:none!important; }
+.container { width:min(1320px,calc(100% - 104px)); margin:auto; }
+.skip-link { position:fixed; left:12px; top:-100px; z-index:30; padding:12px; background:white; color:var(--ink); }
+.skip-link:focus { top:12px; }
+header { position:sticky; top:0; z-index:10; background:rgba(20,20,20,.83); backdrop-filter:blur(14px); color:var(--paper); border-bottom:1px solid #ffffff24; }
+.header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:28px; font-weight:700; letter-spacing:-1.5px; white-space:nowrap; }
+.brand img { width:37px; height:37px; object-fit:contain; }
+.nav-links { display:flex; align-items:center; gap:clamp(20px,3vw,46px); }
+.nav-links a { font-size:15px; padding:10px 0; position:relative; }
+.nav-links a::after { content:""; position:absolute; bottom:4px; left:0; width:100%; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease); }
+.nav-links a:hover::after,.nav-links a[aria-current="location"]::after { transform:scaleX(1); }
+.header-contact { display:inline-flex; gap:20px; align-items:center; padding:10px 16px; border:1px solid #ffffff50; font-size:14px; white-space:nowrap; }
+.header-contact:hover { background:var(--paper); color:var(--ink); }
+.reading-progress { position:absolute; bottom:-1px; left:0; width:100%; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:left; pointer-events:none; }
+.hero { min-height:calc(100svh - 76px); display:flex; align-items:center; padding:clamp(58px,8vw,110px) 0; position:relative; isolation:isolate; overflow:hidden; background:#141414; color:white; }
+.hero::before { content:""; position:absolute; inset:-7%; z-index:-2; background:url("Assets/bg.png") center/cover no-repeat; transform:translateY(var(--parallax,0px)) scale(1.02); }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#101010da 0%,#101010a6 43%,#10101032 82%); }
+.hero-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr); gap:clamp(24px,5vw,76px); align-items:center; min-height:420px; }
+.hero-copy { max-width:900px; min-width:0; }
+.hero-logo { align-self:start; justify-self:end; width:min(100%,300px); margin-top:40px; }
+.hero-logo img { display:block; width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 12px 26px #0006); }
+.eyebrow { font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+.hero .eyebrow { color:var(--accent); }
+h1 { font-size:clamp(48px,6.6vw,102px); font-weight:500; line-height:.98; letter-spacing:-.065em; overflow-wrap:anywhere; }
+.accent { color:var(--lavender); }
+.hero-text { color:#f2f0f6; font-size:17px; max-width:540px; margin:28px 0; }
+.primary-button { display:inline-flex; align-items:center; gap:34px; padding:14px 22px; background:var(--accent); color:var(--ink); font-size:15px; }
+.primary-button:hover { background:white; }
+.header-contact,.primary-button,.social-link { transition:background .25s,color .25s,transform .35s var(--ease); }
+.primary-button:hover,.social-link:hover { transform:translateY(-3px); }
+/* Intro video in About — no controls or slideshow. */
+.intro-media { width:100%; max-width:410px; margin-top:28px; overflow:hidden; border:1px solid #ffffff50; border-radius:10px; box-shadow:0 15px 40px #0004; aspect-ratio:16/9; }
+.intro-media video { display:block; width:100%; height:100%; object-fit:contain; background:#101010; }
+/* About */
+.about-section { padding:clamp(85px,10vw,145px) 0; background:var(--ink); color:var(--paper); overflow:hidden; }
+.about-grid { display:grid; grid-template-columns:1fr .85fr; gap:clamp(38px,6vw,96px); }
+h2 { font-size:clamp(42px,5.1vw,78px); line-height:1.05; font-weight:500; letter-spacing:-.055em; }
+.about-section h2 { color:var(--paper); }
+.about-section .eyebrow { color:var(--accent); }
+.about-lead { font-size:20px; line-height:1.65; }
+.about-main { display:flex; gap:20px; align-items:flex-start; padding-top:26px; margin-top:28px; border-top:1px solid #ffffff35; }
+.about-main h3 { font-size:19px; font-weight:500; margin-bottom:8px; }
+.about-main p { font-size:15px; color:#d0cdd8; }
+.about-main p+p { margin-top:8px; }
+/* App icons and names only */
+.tools-section { background:linear-gradient(110deg,#0009,#0007),url("Assets/bg4.png") center/cover no-repeat; background-color:#272727; color:#fff; padding:clamp(65px,8vw,105px) 0; overflow:hidden; }
+.tools-section h2 { font-size:clamp(36px,4.6vw,62px); margin-bottom:38px; }
+.app-launcher { display:flex; flex-wrap:wrap; gap:clamp(28px,5vw,70px); }
+.app-link { display:inline-flex; flex-direction:column; align-items:center; text-align:center; gap:11px; width:118px; }
+.app-icon-shell { position:relative; display:grid; place-items:center; width:88px; height:88px; background:#e5e2dd; border-radius:20px; }
+.app-icon-fallback { font-size:26px; font-weight:700; color:#393532; }
+.app-icon { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:20px; box-shadow:0 8px 22px #1919271a; transition:transform .5s var(--ease),box-shadow .5s var(--ease); }
+.app-link:hover .app-icon,.app-link:focus-visible .app-icon { transform:translateY(-7px) scale(1.08); box-shadow:0 15px 25px #19192730; }
+.app-name { font-size:15px; font-weight:600; }
+.app-link:hover .app-name { color:var(--accent); }
+/* Background photography and contact section */
 .about-section {
-    padding: 55px 0 45px;
+    background:linear-gradient(90deg,rgba(15,15,15,.83),rgba(15,15,15,.72)),url("Assets/bg1.png") center/cover no-repeat;
+    background-color:var(--ink);
+}
+.contact-section {
+    background:linear-gradient(105deg,rgba(15,15,15,.88),rgba(15,15,15,.68)),url("Assets/bg2.png") center/cover no-repeat;
+    background-color:var(--ink);
+    color:#fff;
+    padding:clamp(72px,9vw,125px) 0;
+    overflow:hidden;
+}
+.contact-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(40px,7vw,100px); align-items:start; }
+.contact-section .eyebrow { color:var(--lavender); }
+.contact-section h2 { color:white; }
+.contact-intro { max-width:510px; margin-top:18px; line-height:1.65; font-size:17px; color:#e7e5f0; }
+.contact-details { display:grid; gap:0; margin-top:24px; max-width:510px; }
+.connect-link,.network-link {
+    display:grid; grid-template-columns:48px minmax(0,1fr);
+    gap:14px; align-items:center; padding:15px 0;
+    border-bottom:1px solid #ffffff50;
+    color:#fff;
+    transition:transform .35s var(--ease),border-color .25s,color .25s;
+}
+.connect-link:hover,.network-link:hover { transform:translateX(5px); border-color:var(--lavender); color:var(--lavender); }
+.email-alternative { margin:9px 0 4px 62px; justify-self:start; color:var(--muted); font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+.email-alternative:hover { color:var(--paper); }
+.link-copy { min-width:0; display:grid; gap:2px; }
+.link-copy strong { font-weight:600; font-size:16px; }
+.link-copy small { color:#e7e5f0; font-size:14px; overflow-wrap:anywhere; }
+.brand-icon { width:48px; height:48px; border-radius:13px; display:grid; place-items:center; flex:none; color:#fff; }
+.brand-icon svg { width:26px; height:26px; }
+.brand-icon.gmail { background:#fff; }
+.brand-icon.gmail svg { width:29px; height:26px; }
+.brand-icon.whatsapp { background:#25d366; color:#fff; }
+.brand-icon.instagram { background:radial-gradient(circle at 25% 100%,#ffcf58 0%,#ff8433 26%,#e1306c 55%,#833ab4 85%); }
+.brand-icon.instagram svg,.brand-icon.facebook svg { fill:currentColor; }
+.brand-icon.facebook { background:#1877f2; }
+.brand-icon.youtube { background:#fff; }
+.brand-icon.youtube svg { width:30px; height:30px; }
+.contact-socials { justify-self:stretch; padding-top:45px; }
+.contact-socials h3 { font-weight:500; font-size:clamp(23px,3vw,32px); line-height:1.2; letter-spacing:-.6px; margin-bottom:15px; }
+.social-networks { display:grid; }
+.contact-section a:focus-visible { outline-color:var(--lavender); }
+
+footer { background:var(--ink); color:var(--paper); padding:22px 0; font-size:13px; }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+/* Visible, repeatable scroll animation. Content remains visible if JS is disabled. */
+.motion-enabled .reveal { opacity:0; transform:translateY(65px); transition:opacity .85s var(--ease),transform 1.1s var(--ease); transition-delay:var(--delay,0s); }
+.motion-enabled .reveal.from-left { transform:translateX(-65px); }
+.motion-enabled .reveal.from-right { transform:translateX(65px); }
+.motion-enabled .reveal.is-visible,.motion-enabled .reveal:focus-within { opacity:1; transform:translate(0,0); }
+.motion-enabled .reveal:not(.is-visible) { transition-delay:0s; }
+@media(max-width:1050px) {
+    .container { width:calc(100% - 64px); }
+    .hero-grid { gap:32px; }
+    h1 { font-size:clamp(48px,6.9vw,74px); }
+}
+@media(max-width:760px) {
+    html { scroll-padding-top:112px; }
+    .container { width:calc(100% - 40px); }
+    .header-inner { flex-wrap:wrap; gap:5px 16px; padding:12px 0; min-height:0; }
+    .brand { font-size:24px; }
+    .brand img { width:30px; height:30px; }
+    .header-contact { padding:7px 10px; font-size:13px; gap:10px; }
+    .nav-links { order:3; width:100%; gap:25px; }
+    .nav-links a { padding:5px 0; font-size:14px; }
+    .hero { min-height:0; padding:44px 0; }
+    .hero::before { background-position:64% center; }
+    .hero::after { background:linear-gradient(180deg,#101010dd,#1010107f); }
+    .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:30px; min-height:0; }
+    .hero-logo { grid-row:1; width:clamp(76px,23vw,125px); margin-top:0; }
+    .hero-grid { gap:12px; }
+    h1 { font-size:clamp(46px,10.5vw,76px); }
+    .desktop-break { display:none; }
+    .hero-text { font-size:16px; margin:23px 0; }
+    .intro-media { max-width:100%; margin-top:22px; }
+    .about-section,.tools-section,.contact-section { padding:60px 0; }
+    .about-lead { font-size:18px; }
+    .app-launcher { gap:22px; }
+    .app-link { width:99px; }
+    .app-icon-shell { width:76px; height:76px; }
+    .app-icon,.app-icon-shell { border-radius:17px; }
+    .contact-socials { justify-self:stretch; padding-top:8px; }
+    .motion-enabled .reveal.from-left,.motion-enabled .reveal.from-right { transform:translateY(50px); }
+    .motion-enabled .reveal.is-visible,.motion-enabled .reveal:focus-within { transform:translate(0,0); }
+}
+@media(max-width:360px) {
+    .container { width:calc(100% - 28px); }
+    .brand { font-size:22px; }
+    .header-contact { font-size:12px; gap:5px; }
+    .footer-inner { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+    .motion-enabled .reveal { opacity:1!important; transform:none!important; }
+    .hero::before { transform:none; }
 }
 
-.section-title {
-    margin-bottom: 27px;
-}
-
-.section-title p {
-    color: #8996aa;
-    max-width: 680px;
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.35fr .65fr;
-    gap: 18px;
-}
-
-.about-main {
-    min-height: 245px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 30px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,.08);
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(59,130,246,.16),
-            transparent 35%
-        ),
-        rgba(255,255,255,.025);
-}
-
-.about-brand-mark {
-    flex: 0 0 105px;
-    width: 105px;
-    height: 105px;
-    display: grid;
-    place-items: center;
-    border-radius: 24px;
-    background: rgba(0,0,0,.25);
-    border: 1px solid rgba(255,255,255,.08);
-}
-
-.about-brand-mark img {
-    width: 82px;
-    height: 82px;
-    object-fit: cover;
-    border-radius: 18px;
-    display: block;
-}
-
-.about-main h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.about-main p {
-    color: #9ba8bb;
-    font-size: 14px;
-}
-
-.about-main p + p {
-    margin-top: 9px;
-}
-
-.animaag-video-scene {
-    min-height: 245px;
-    position: relative;
+/* Google Play developer profile */
+.google-play-section {
+    background: linear-gradient(105deg,#000a,#0007),url("Assets/bg3.png") center/cover no-repeat;
+    background-color:#272727;
+    color: var(--paper);
+    border-top: 1px solid #ffffff18;
+    padding: clamp(58px, 7vw, 92px) 0;
     overflow: hidden;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,.07);
-    background: #080b12;
-    box-shadow:
-        inset 0 0 50px rgba(59,130,246,.06),
-        0 20px 50px rgba(0,0,0,.2);
 }
-
-.animaag-intro-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-}
-
-.animaag-video-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(8,11,18,.04),
-            rgba(8,11,18,.18)
-        ),
-        radial-gradient(
-            circle at 50% 50%,
-            transparent 35%,
-            rgba(8,11,18,.2) 100%
-        );
-}
-
-.animaag-video-caption {
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.animaag-video-caption span {
-    font-family: "Bungee", sans-serif;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #f8fafc;
-    text-shadow: 0 0 15px rgba(96,165,250,.55);
-}
-
-.animaag-video-caption small {
-    font-family: "Orbitron", sans-serif;
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #93c5fd;
-}
-
+.google-play-section .eyebrow { color: var(--accent); }
+.google-play-section .about-grid { align-items: center; }
+.google-play-section h2 { font-size: clamp(38px, 4.7vw, 68px); }
+.google-play-section .about-lead { color: var(--paper); }
+/* Unmodified Google Play download badge */
+.google-play-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px; margin-top:20px; }
+.play-store-badge { display:inline-flex; align-items:center; justify-content:center; flex:none; transition:transform .3s var(--ease); }
+.play-store-badge img { display:block; width:200px; height:auto; max-width:100%; }
+.play-store-badge:hover { transform:translateY(-3px); }
+.badge-fallback { display:inline-block; padding:12px 20px; border:1px solid #ffffff70; background:#111; color:#fff; border-radius:7px; }
+.google-play-profile { color:var(--paper); font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.google-play-profile:hover { color:var(--accent); }
 @media (max-width:760px) {
-    .animaag-video-scene {
-        min-height: 260px;
-    }
-
-    .animaag-video-caption {
-        bottom: 13px;
-    }
-
-    .animaag-video-caption small {
-        font-size: 6px;
-    }
-}
-
-/* SHOWCASE */
-
-.showcase-section {
-    padding: 30px 0 20px;
-}
-
-.showcase {
-    min-height: 310px;
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 55px;
-    align-items: center;
-    padding: 35px;
-    overflow: hidden;
-    position: relative;
-    border-radius: 22px;
-    border: 1px solid rgba(255,255,255,.07);
-    background:
-        radial-gradient(
-            circle at 80% 20%,
-            rgba(139,92,246,.15),
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            rgba(20,31,57,.9),
-            rgba(15,18,34,.95)
-        );
-}
-
-.showcase-visual {
-    height: 235px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.visual-glow {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        rgba(59,130,246,.35),
-        rgba(168,85,247,.3)
-    );
-    filter: blur(35px);
-}
-
-.visual-window {
-    position: relative;
-    width: 220px;
-    padding: 13px;
-    border-radius: 17px;
-    border: 1px solid rgba(255,255,255,.12);
-    background: #0b1020;
-    box-shadow: 0 25px 60px rgba(0,0,0,.35);
-    transform: rotate(-3deg);
-}
-
-.window-top {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 12px;
-}
-
-.window-top span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #64748b;
-}
-
-.visual-lines {
-    margin-top: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.visual-lines span {
-    height: 5px;
-    border-radius: 10px;
-    background: #1e293b;
-}
-
-.visual-lines span:first-child {
-    width: 70%;
-}
-
-.visual-lines span:nth-child(2) {
-    width: 90%;
-}
-
-.visual-lines span:last-child {
-    width: 45%;
-}
-
-.showcase-content h2 {
-    font-size: 31px;
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 12px;
-}
-
-.showcase-content > p {
-    max-width: 510px;
-    color: #98a5b8;
-    font-size: 14px;
-}
-
-.check-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.check-list div {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 11px;
-    border-radius: 9px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.06);
-}
-
-.check-list span {
-    color: #4ade80;
-    font-size: 12px;
-}
-
-.check-list p {
-    color: #aeb8c9;
-    font-size: 11px;
+    .google-play-section { padding: 54px 0; }
 }
 
 
-/* TOOLS */
-.tools-section {
-    padding: 25px 0 2px;
-    border-top: 1px solid rgba(255,255,255,.06);
-}
-
-.tool-card{
-    display:flex;
-    flex-direction:column;
-    padding:16px;
-    border-radius:16px;
-    border:1px solid rgba(255,255,255,.08);
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(59,130,246,.12),
-            transparent 35%
-        ),
-        rgba(255,255,255,.025);
-    transition:.25s ease;
-}
-
-.tool-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(96,165,250,.3);
-    box-shadow: 0 20px 50px rgba(0,0,0,.25);
-}
-
-.tool-type {
-    color: #60a5fa;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 5px;
-}
-
-.tool-content h3{
-    font-size:18px;
-    margin-bottom: 6px;
-}
-
-.tool-content p{
-    color:#96a3b7;
-    font-size:12px;
-    line-height:1.5;
-}
-
-.tool-tags{
-    display:flex;
-    gap:6px;
-    margin-top:10px;
-}
-
-.tool-tags span {
-    padding: 5px 8px;
-    border-radius: 7px;
-    background: rgba(255,255,255,.05);
-    color: #8d9aae;
-    font-size: 10px;
-}
-
-.tool-button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    width:100%;
-    margin-top:14px;
-    padding:10px 14px;
-    border-radius:10px;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
-    color:white;
-    font-size:12px;
-    font-weight:700;
-    white-space:nowrap;
-    transition:.2s ease;
-}
-
-.tool-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(37,99,235,.25);
-}
-
-.tool-button span {
-    font-size: 16px;
-}
-
-
-.digital-grid{
+/* Balanced product categories */
+.product-categories {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+    align-items:stretch;
 }
-
-.app-card{
-    display:flex;
-    flex-direction:column;
-    padding:16px;
-    border-radius:16px;
-    border:1px solid rgba(255,255,255,.08);
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(59,130,246,.12),
-            transparent 35%
-        ),
-        rgba(255,255,255,.025);
-    transition:.25s ease;
+.product-category {
+    min-width:0;
+    padding:10px clamp(18px,3vw,38px);
+    text-align:center;
 }
-
-.app-card:hover{
-    transform:translateY(-3px);
-    border-color:rgba(96,165,250,.3);
-    box-shadow:0 20px 50px rgba(0,0,0,.25);
+.product-category + .product-category {
+    border-left:1px solid #ffffff26;
 }
-
-.app-header{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.product-category h3 {
+    font-size:clamp(18px,2vw,25px);
+    line-height:1.3;
+    letter-spacing:-.5px;
+    font-weight:600;
+    margin-bottom:24px;
 }
-
-.app-icon{
-    width:58px;
-    height:58px;
-    flex:0 0 58px;
-    border-radius:14px;
-    object-fit:cover;
-    background:#111827;
-    border:1px solid rgba(255,255,255,.08);
-}
-
-.app-name{
-    font-size:18px;
-    font-weight:800;
-    color:#fff;
-}
-
-.app-platform{
-    margin-top:3px;
-    color:#60a5fa;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.3px;
-    text-transform:uppercase;
-}
-
-.app-description{
-    margin-top:12px;
-    color:#96a3b7;
-    font-size:12px;
-    line-height:1.5;
-    min-height:54px;
-}
-
-.app-meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin-top:10px;
-}
-
-.app-meta span{
-    padding:5px 8px;
-    border-radius:7px;
-    background:rgba(255,255,255,.05);
-    color:#9aa6b8;
-    font-size:10px;
-}
-
-.app-store-button{
-    display:flex;
-    align-items:center;
+.product-category .app-launcher {
     justify-content:center;
-    gap:9px;
-    margin-top:14px;
-    padding:10px 14px;
-    border-radius:10px;
-    background:linear-gradient(135deg,#2563eb,#4f46e5);
-    color:#fff;
-    font-size:12px;
-    font-weight:700;
-    transition:.2s ease;
+    gap:22px;
+}
+.product-category .app-link {
+    width:118px;
+    max-width:100%;
+}
+/* Each app and website has the same icon dimensions. */
+.app-icon { object-fit:contain; }
+.app-icon-fallback[hidden] { display:none!important; }
+
+@media (max-width:700px) {
+    .product-categories { grid-template-columns:minmax(0,1fr); }
+    .product-category {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:16px;
+        align-items:center;
+        text-align:left;
+        padding:22px 0;
+    }
+    .product-category + .product-category {
+        border-left:0;
+        border-top:1px solid #ffffff26;
+    }
+    .product-category h3 {
+        margin-bottom:0;
+        font-size:18px;
+    }
+    .product-category .app-launcher { justify-content:flex-end; }
+    .product-category .app-link { width:99px; }
 }
 
-.app-store-button:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 25px rgba(37,99,235,.25);
+
+/* Balanced About layout: story and media side by side */
+.about-section { padding:clamp(64px,8vw,108px) 0; }
+.about-feature-grid {
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:clamp(32px,5vw,76px);
+    align-items:center;
+}
+.about-story { min-width:0; }
+.about-story h2 { font-size:clamp(40px,4.8vw,70px); }
+.about-story .about-lead { margin-top:24px; max-width:610px; }
+.about-story .about-main { margin-top:24px; padding-top:22px; gap:16px; align-items:center; }
+.about-story .about-main h3 { margin-bottom:4px; }
+.about-feature-grid .intro-media {
+    width:100%;
+    max-width:600px;
+    margin:0;
+    justify-self:end;
+    align-self:center;
+    border:1px solid rgba(255,255,255,.20);
+    border-radius:14px;
+    box-shadow:0 20px 50px #0004;
+    aspect-ratio:16/9;
+}
+@media(max-width:760px) {
+    .about-feature-grid { grid-template-columns:minmax(0,1fr); gap:30px; }
+    .about-section { padding:60px 0; }
+    .about-feature-grid .intro-media { max-width:none; justify-self:stretch; }
+    .about-story .about-lead { margin-top:20px; }
 }
 
-.app-store-button span{
-    font-size:15px;
-}
-
-
-@media (max-width:760px){
-    .digital-grid{
-        grid-template-columns:1fr;
-    }
-}
-
-/* CONNECT */
-
-.connect-section {
-    padding: 30px 0 55px;
-}
-
-.connect-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 28px 32px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,.07);
-    background:
-        linear-gradient(
-            110deg,
-            rgba(59,130,246,.09),
-            rgba(139,92,246,.09)
-        ),
-        rgba(255,255,255,.025);
-}
-
-.connect-content h2 {
-    font-size: 27px;
-    margin-bottom: 4px;
-}
-
-.connect-content p {
-    color: #8f9caf;
-    font-size: 13px;
-}
-
-.social-icons {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.social-link {
-    width: 50px;
-    height: 50px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,.09);
-    background: rgba(255,255,255,.045);
-    transition: .25s ease;
-}
-
-.social-link:hover {
-    transform: translateY(-4px);
-    background: rgba(255,255,255,.09);
-}
-
-.social-link svg {
-    width: 23px;
-    height: 23px;
-    fill: currentColor;
-}
-
-.instagram {
-    color: #f472b6;
-}
-
-.facebook {
-    color: #60a5fa;
-}
-
-.play {
-    color: #4ade80;
-}
-
-.youtube {
-    color: #ff0000;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid rgba(255,255,255,.06);
-    padding: 20px 0;
-    text-align: center;
-}
-
-footer p {
-    color: #667085;
-    font-size: 11px;
-}
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-
-    .header-inner {
-        min-height: 62px;
-    }
-
-    .header-right {
-        gap: 0;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    .email {
-        font-size: 11px;
-    }
-
-    .hero {
-        padding: 52px 0 45px;
-    }
-
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        text-align: center;
-    }
-
-    .hero-logo-box {
-        order: -1;
-    }
-
-    .hero-logo-box img {
-        width: 110px;
-        height: 110px;
-    }
-
-    .hero-text {
-        margin: auto;
-        font-size: 15px;
-    }
-
-    .hero h1 {
-        font-size: 47px;
-        letter-spacing: -2px;
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-main {
-        min-height: auto;
-    }
-
-    .showcase {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 25px;
-    }
-
-    .showcase-visual {
-        height: 190px;
-    }
-
-    .showcase-content h2 {
-        font-size: 27px;
-    }
-
-    .tool-preview {
-        height: 150px;
-    }
-
-    .tool-button {
-        justify-content: center;
-        width: 100%;
-    }
-
-    .connect-box {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .social-icons {
-        width: 100%;
-    }
-
-    .social-link {
-        flex: 1;
-    }
-
-    section {
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
-}
-
-@media (max-width: 450px) {
-
-    .container {
-        width: calc(100% - 24px);
-    }
-
-    .brand {
-        font-size: 18px;
-    }
-
-    .brand img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .email {
-        font-size: 11px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
-    .hero-logo-box img {
-        width: 95px;
-        height: 95px;
-    }
-
-    .section-title h2 {
-        font-size: 27px;
-    }
-}
 </style>
 </head>
-
 <body>
-
+<a href="#main" class="skip-link">Skip to content</a>
 <header>
     <div class="container header-inner">
-
-        <a href="#top" class="brand">
-            <img src="animaag.png" alt="AnimaaG">
+        <a href="#top" class="brand" aria-label="AnimaaG home">
+            <img src="Assets/animaag.png" alt="" onerror="this.hidden=true">
             <span>AnimaaG</span>
         </a>
-
-        <div class="header-right">
-
-            <nav class="nav-links">
-                <a href="#about">About</a>
-                <a href="#tools">Tools</a>
-            </nav>
-
-            <a
-                href="mailto:aniketghadi01099@gmail.com"
-                class="email">
-                aniketghadi010@gmail.com
-            </a>
-
-        </div>
-
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#tools">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aniketghadi01099%40gmail.com&amp;su=AnimaaG%20website%20enquiry&amp;body=Hello%20AnimaaG%2C%0D%0A%0D%0AI%27d%20like%20to%20get%20in%20touch%20with%20your%20team.%0D%0A%0D%0AReason%20for%20contacting%3A%20App%20support%20%2F%20report%20an%20issue%20%2F%20new%20app%20or%20website%20idea%20%2F%20collaboration%20%2F%20general%20enquiry%0D%0A%0D%0ADetails%3A%0D%0A%0D%0AThank%20you%21" target="_blank" rel="noopener noreferrer" class="header-contact">Get in touch</a>
     </div>
+    <div class="reading-progress" aria-hidden="true"></div>
 </header>
-
-
-<main id="top">
-
-    <section class="hero">
+<main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
         <div class="container hero-grid">
-
-            <div>
-
-                <div class="hero-label">
-                    <span class="hero-dot"></span>
-                    Software • Apps • Games • Websites • Digital Tools
-                </div>
-
-                <h1>
-                    <span class="gradient">Ideas into interactive experiences</span><br>
-                </h1>
-
-                <p class="hero-text">
-                    AnimaaG turns ideas into apps, websites and games —
-                    building digital experiences from concept to something
-                    people can actually use, explore and play.
-                </p>
-
+            <div class="hero-copy">
+                <p class="eyebrow reveal">Software · Apps · Games · Websites · Digital tools</p>
+                <h1 class="reveal" style="--delay:.08s" id="hero-title">Ideas into<br class="desktop-break"> interactive<br class="desktop-break"> experiences<span class="accent">.</span></h1>
+                <p class="hero-text reveal" style="--delay:.17s">AnimaaG turns ideas into apps, websites and games — building digital experiences from concept to something people can actually use, explore and play.</p>
+                <a class="primary-button reveal" style="--delay:.26s" href="#tools">Explore our products</a>
             </div>
-
-            <div class="hero-logo-box">
-
-    <div class="hero-connect">
-
-        <div class="section-label">ANIMAAG ONLINE</div>
-
-        <div class="hero-connect-title">Connect</div>
-
-        <div class="social-icons">
-
-            <a
-                href="https://www.instagram.com/animaag1029/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link instagram"
-                aria-label="Instagram">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0-3-3z"/>
-                </svg>
-
-            </a>
-
-            <a
-                href="https://www.facebook.com/share/19WkU6dErS/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link facebook"
-                aria-label="Facebook">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.7V4.95c-.3-.04-1.33-.13-2.54-.13-2.51 0-4.23 1.53-4.23 4.34V11H7.1v3h2.83v8h3.57z"/>
-                </svg>
-
-            </a>
-
-            <a
-                href="https://play.google.com/store/apps/dev?id=5292838176432126848"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link play"
-                aria-label="Google Play">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M3.5 2.7c-.31.33-.5.84-.5 1.48v15.64c0 .64.19 1.15.5 1.48L13.05 12 3.5 2.7zm10.25 10.02L5.02 4.2l9.8 5.58L16.9 12l-3.15.72zm1.07.97l3.08 1.75-10.03 5.7 6.95-7.45zm4.02-2.28l2.07 1.18c.68.39.68.97 0 1.36l-2.07 1.18L15.67 12l3.17-.59z"/>
-                </svg>
-
-            </a>
-
-                        <a
-                href="https://youtube.com/@aniket_ghadi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link youtube"
-                aria-label="YouTube Channel">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.9V8.1l6.8 3.9-6.8 3.9z"/>
-                </svg>
-
-            </a>
-
-        </div>
-
-    </div>
-
-    <img src="animaag.png" alt="AnimaaG">
-
-</div>
-
+            <div class="hero-logo reveal from-right" style="--delay:.12s">
+                <img src="Assets/animaag_logo.png" alt="AnimaaG logo" onerror="this.hidden=true">
+            </div>
         </div>
     </section>
-
-
-<section id="about" class="about-section">
-    <div class="container">
-
-        <div class="section-title">
-            <div class="section-label">ABOUT ANIMAAG</div>
-            <h2>Imagine it. We make it real.</h2>
-            <p>
-                AnimaaG builds apps, websites and games that turn ideas
-                into real, interactive experiences.
-                Also, creates software designed
-                to solve practical problems without unnecessary complexity.
-            </p>
-        </div>
-
-        <div class="about-grid">
-
-            <div class="about-main">
-                <div class="about-brand-mark">
-                    <img src="animaag_logo.png" alt="AnimaaG">
-                </div>
-
-                <div>
-                    <h3>Independent software development</h3>
-
-                    <p>
-                        AnimaaG is an independent technology brand focused
-                        on building websites, mobile applications and games.
-                    </p>
-
-                    <p>
-                        Every project starts with an idea and ends with something
-                        people can use, explore or play.
-                    </p>
+    <section id="about" class="about-section" aria-labelledby="about-title">
+        <div class="container about-grid about-feature-grid">
+            <div class="about-story reveal from-left">
+                <p class="eyebrow">About AnimaaG</p>
+                <h2 id="about-title">Imagine it.<br>We make it real.</h2>
+                <p class="about-lead">AnimaaG builds apps, websites and games that turn ideas into real, interactive experiences and solve practical problems without unnecessary complexity.</p>
+                <div class="about-main">
+                    <div>
+                        <h3>Independent software development</h3>
+                        <p>Every project starts with an idea and ends with something people can use, explore or play.</p>
+                    </div>
                 </div>
             </div>
-
-<div class="animaag-video-scene">
-    <video
-        class="animaag-intro-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto">
-        <source src="animaag-intro.mp4" type="video/mp4">
-    </video>
-
-    <div class="animaag-video-overlay"></div>
-
-</div>
-
+            <div class="intro-media reveal from-right" style="--delay:.12s">
+                <video id="retro-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+                        <source src="Assets/animaag-intro.mp4" type="video/mp4">
+                        <source src="Assets/animaag intro.mp4" type="video/mp4">
+                    </video>
+            </div>
         </div>
-
-    </div>
-</section>
-
-<section id="tools" class="tools-section">
-
-    <div class="container">
-
-        <div class="section-title">
-          <div class="section-label">DIGITAL PRODUCTS</div>
-            <h2>Explore AnimaaG products.</h2>
-            <p>
-                Software, applications and digital tools created by AnimaaG.
-            </p>
+    </section>
+    <section id="google-play" class="google-play-section" aria-labelledby="google-play-title">
+        <div class="container about-grid">
+            <div class="reveal from-left">
+                <p class="eyebrow">Google Play developer</p>
+                <h2 id="google-play-title">AnimaaG on<br>Google Play.</h2>
+            </div>
+            <div class="reveal from-right" style="--delay:.12s">
+                <p class="about-lead">AnimaaG is an independent technology brand focused on developing apps, games and digital experiences. The brand is represented on Google Play under the developer name Aniket Ghadi.</p>
+                <div class="google-play-actions">
+                    <a class="play-store-badge" href="https://play.google.com/store/apps/details?id=com.olddays.nokia" target="_blank" rel="noopener noreferrer" aria-label="Get Old days on Google Play">
+                        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="200" height="77" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+                        <span class="badge-fallback" hidden>Get it on Google Play</span>
+                    </a>
+                    <a class="google-play-profile" href="https://play.google.com/store/apps/dev?id=5292838176432126848" target="_blank" rel="noopener noreferrer">View developer profile</a>
+                </div>
+            </div>
         </div>
+    </section>
+    <section id="tools" class="tools-section" aria-labelledby="products-title">
+        <div class="container">
+            <h2 class="reveal" id="products-title">AnimaaG products</h2>
 
-        <div class="digital-grid">
-
-
-            <article class="app-card">
-                <div class="app-header">
-                    <img
-                        class="app-icon"
-                        src="https://play-lh.googleusercontent.com/kC6E6aa0hz733MJOkiB9zQdC0VJuj7-qvVInTeHFZwUzaScijQHYYakoluXm374uUpLNgZR3OuJeW3Tmum_rAA=w240-h480"
-                        alt="Old days app icon">
-
-                    <div>
-                        <div class="app-name">Old days</div>
-                        <div class="app-platform">Google Play</div>
+            <div class="product-categories">
+                <div class="product-category reveal" style="--delay:.08s">
+                    <h3>Google Play Store</h3>
+                    <div class="app-launcher">
+                <a class="app-link" href="https://play.google.com/store/apps/details?id=com.olddays.nokia&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
+                    <span class="app-icon-shell">
+                        <span class="app-icon-fallback" aria-hidden="true" hidden>OD</span>
+                        <img class="app-icon" src="https://play-lh.googleusercontent.com/kC6E6aa0hz733MJOkiB9zQdC0VJuj7-qvVInTeHFZwUzaScijQHYYakoluXm374uUpLNgZR3OuJeW3Tmum_rAA=w240-h480" alt="" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false;">
+                    </span>
+                    <span class="app-name">Old days</span>
+                </a>
                     </div>
                 </div>
 
-                <p class="app-description">
-                    Step back in time and experience the magic of the Old Days.
-                    A retro-inspired arcade experience built around classic
-                    Nokia-style games and nostalgic gameplay.
-                </p>
-
-                <div class="app-meta">
-                    <span>Arcade</span>
-                    <span>Android</span>
-                    <span>Contains ads</span>
-                </div>
-
-                <a
-                    class="app-store-button"
-                    href="https://play.google.com/store/apps/details?id=com.olddays.nokia&pcampaignid=web_share"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Google Play
-                    <span>↗</span>
+                <div class="product-category reveal" style="--delay:.18s">
+                    <h3>Indus Appstore</h3>
+                    <div class="app-launcher">
+                <a class="app-link" href="https://indusapp.store/9hc6ta9s" target="_blank" rel="noopener noreferrer">
+                    <span class="app-icon-shell">
+                        <span class="app-icon-fallback" aria-hidden="true" hidden>CC</span>
+                        <img class="app-icon" src="https://docstore-ak.indusappstore.com/external/indus-images/preview_images/c1e59db69db563027c335ca1f731e6b3.webp" alt="" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false;">
+                    </span>
+                    <span class="app-name">Care Circle</span>
                 </a>
-            </article>
-
-            <article class="app-card">
-                <div class="app-header">
-                   <img
-                        class="app-icon"
-                        src="https://docstore-ak.indusappstore.com/external/indus-images/preview_images/c1e59db69db563027c335ca1f731e6b3.webp"
-                        alt="Care Circle app icon">
-                    <div>
-                        <div class="app-name">Care Circle</div>
-                        <div class="app-platform">Indus Appstore</div>
                     </div>
                 </div>
 
-                <p class="app-description">
-                    Care Circle is an Android application available through
-                    the official Indus Appstore listing.
-                </p>
-
-                <div class="app-meta">
-                    <span>Android</span>
-                    <span>Indus Appstore</span>
+                <div class="product-category website-category reveal" style="--delay:.28s">
+                    <h3>Websites &amp; tools</h3>
+                    <div class="app-launcher">
+                        <a class="app-link" href="https://animaag.github.io/EduAdmin/" target="_blank" rel="noopener noreferrer" aria-label="Open EduAdmin Academy Management">
+                            <span class="app-icon-shell">
+                                <span class="app-icon-fallback" aria-hidden="true" hidden>EA</span>
+                                <img class="app-icon" src="Assets/EduAdmin_logo.png" alt="" loading="lazy" onerror="this.hidden=true;this.previousElementSibling.hidden=false;">
+                            </span>
+                            <span class="app-name">EduAdmin</span>
+                        </a>
+                    </div>
                 </div>
-
-                <a
-                    class="app-store-button"
-                    href="https://indusapp.store/9hc6ta9s"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Indus Appstore
-                    <span>↗</span>
-                </a>
-            </article>
-
+            </div>
         </div>
-
-    </div>
-</section>
-
+    </section>
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+            <div class="reveal from-left">
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact-title">Let's connect.</h2>
+                <p class="contact-intro">Have an app idea, found an issue, or interested in working together? We'd love to hear from you.</p>
+                <div class="contact-details">
+                    <a class="connect-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aniketghadi01099%40gmail.com&amp;su=AnimaaG%20website%20enquiry&amp;body=Hello%20AnimaaG%2C%0D%0A%0D%0AI%27d%20like%20to%20get%20in%20touch%20with%20your%20team.%0D%0A%0D%0AReason%20for%20contacting%3A%20App%20support%20%2F%20report%20an%20issue%20%2F%20new%20app%20or%20website%20idea%20%2F%20collaboration%20%2F%20general%20enquiry%0D%0A%0D%0ADetails%3A%0D%0A%0D%0AThank%20you%21" target="_blank" rel="noopener noreferrer">
+                        <span class="brand-icon gmail"><svg viewBox="0 0 48 36" aria-hidden="true"><path fill="#4285f4" d="M3.3 36h7.6V17.5L0 9.3v23.4A3.3 3.3 0 0 0 3.3 36Z"/><path fill="#34a853" d="M37.1 36h7.6a3.3 3.3 0 0 0 3.3-3.3V9.3l-10.9 8.2Z"/><path fill="#fbbc04" d="M37.1 4.8v12.7L48 9.3V5.2C48 1 43.2-1.4 39.9 1Z"/><path fill="#ea4335" d="M10.9 17.5V4.8L24 14.6 37.1 4.8v12.7L24 27.3Z"/><path fill="#c5221f" d="M0 5.2v4.1l10.9 8.2V4.8L8.1 1C4.8-1.4 0 1 0 5.2Z"/></svg></span>
+                        <span class="link-copy"><strong>Email</strong><small>aniketghadi01099@gmail.com</small></span>
+                    </a>
+                    <a class="email-alternative" href="mailto:aniketghadi01099@gmail.com?subject=AnimaaG%20website%20enquiry&amp;body=Hello%20AnimaaG%2C%0D%0A%0D%0AI%27d%20like%20to%20get%20in%20touch%20with%20your%20team.%0D%0A%0D%0AReason%20for%20contacting%3A%20App%20support%20%2F%20report%20an%20issue%20%2F%20new%20app%20or%20website%20idea%20%2F%20collaboration%20%2F%20general%20enquiry%0D%0A%0D%0ADetails%3A%0D%0A%0D%0AThank%20you%21">Use another email app</a>
+                    <a class="connect-link" href="https://wa.me/918454865319?text=Hello%20AnimaaG%2C%0A%0AI%27d%20like%20to%20get%20in%20touch%20with%20your%20team.%0A%0AReason%20for%20contacting%3A%20App%20support%20%2F%20report%20an%20issue%20%2F%20new%20app%20or%20website%20idea%20%2F%20collaboration%20%2F%20general%20enquiry%0A%0ADetails%3A%0A%0AThank%20you%21" target="_blank" rel="noopener noreferrer">
+                        <span class="brand-icon whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.94 9.94 0 0 0-8.62 14.89L2 22l5.24-1.38A9.98 9.98 0 1 0 12.04 2zm0 18.28a8.28 8.28 0 0 1-4.22-1.16l-.3-.18-3.11.82.83-3.03-.2-.32a8.28 8.28 0 1 1 7 3.87zm4.54-6.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.57.13s-.65.8-.8.96c-.14.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.01-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.89 2.41 1.02 2.58c.12.17 1.75 2.67 4.24 3.74.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29z"/></svg></span>
+                        <span class="link-copy"><strong>WhatsApp</strong><small>+91 84548 65319</small></span>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-socials reveal from-right" style="--delay:.12s">
+                <h3>Find AnimaaG on social media</h3>
+                <div class="social-networks">
+                    <a class="network-link" href="https://www.instagram.com/animaag1029/" target="_blank" rel="noopener noreferrer">
+                        <span class="brand-icon instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span>
+                        <span class="link-copy"><strong>Instagram</strong><small>@animaag1029</small></span>
+                    </a>
+                    <a class="network-link" href="https://www.facebook.com/share/19WkU6dErS/" target="_blank" rel="noopener noreferrer">
+                        <span class="brand-icon facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.7V4.95c-.3-.04-1.33-.13-2.54-.13-2.51 0-4.23 1.53-4.23 4.34V11H7.1v3h2.83v8z"/></svg></span>
+                        <span class="link-copy"><strong>Facebook</strong><small>Visit our Facebook page</small></span>
+                    </a>
+                    <a class="network-link" href="https://youtube.com/@aniket_ghadi" target="_blank" rel="noopener noreferrer">
+                        <span class="brand-icon youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.9V8.1l6.8 3.9z"/></svg></span>
+                        <span class="link-copy"><strong>YouTube</strong><small>@aniket_ghadi</small></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
-
-
 <footer>
-    <div class="container">
-        <p>© 2026 AnimaaG. All rights reserved.</p>
+    <div class="container footer-inner">
+        <p>© 2027 AnimaaG. All rights reserved.</p>
     </div>
 </footer>
+<script>
+(() => {
+    const root = document.documentElement;
+    const header = document.querySelector('header');
+    const hero = document.querySelector('.hero');
+    const video = document.getElementById('retro-video');
+    const progress = document.querySelector('.reading-progress');
+    const items = [...document.querySelectorAll('.reveal')];
+    const sections = [...document.querySelectorAll('main > section')];
+    const nav = [...document.querySelectorAll('.nav-links a')];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pending = false;
 
+    function update() {
+        const height = window.innerHeight;
+        const y = window.scrollY;
+        const maximum = Math.max(0, root.scrollHeight - height);
+        progress.style.transform = 'scaleX(' + (maximum ? Math.max(0, Math.min(1, y / maximum)) : 0) + ')';
+
+        for (const item of items) {
+            const rect = item.getBoundingClientRect();
+            if (reduced.matches || (rect.top < height * .92 && rect.bottom > header.offsetHeight)) {
+                item.classList.add('is-visible');
+            } else if (rect.top > height + 75 || rect.bottom < -75) {
+                // Reset only after completely leaving the screen.
+                item.classList.remove('is-visible');
+            }
+        }
+
+        let active = sections[0];
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= header.offsetHeight + height * .25) {
+                active = section;
+            }
+        }
+        if (maximum && y >= maximum - 3) active = sections[sections.length - 1];
+        nav.forEach(link => {
+            if (link.hash === '#' + (active.id === 'google-play' ? 'about' : active.id)) link.setAttribute('aria-current','location');            else link.removeAttribute('aria-current');
+        });
+
+        hero.style.setProperty('--parallax', reduced.matches ? '0px' : Math.min(Math.max(0,y) * .12,55) + 'px');
+        pending = false;
+    }
+
+    function schedule() {
+        if (!pending) {
+            pending = true;
+            requestAnimationFrame(update);
+        }
+    }
+
+    let videoInView = !("IntersectionObserver" in window);
+    function syncVideo() {
+        if (reduced.matches || document.hidden || !videoInView) video.pause();
+        else video.play().catch(() => {});
+    }
+
+    function setupMotion() {
+        root.classList.toggle('motion-enabled', !reduced.matches);
+        syncVideo();
+        // Two frames ensure the initial hidden state is rendered first.
+        requestAnimationFrame(() => requestAnimationFrame(update));
+    }
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            videoInView = entries[0].isIntersecting;
+            syncVideo();
+        }, {threshold:.2}).observe(video);
+    }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    document.addEventListener('visibilitychange', syncVideo);
+    reduced.addEventListener('change', setupMotion);
+    setupMotion();
+})();
+</script>
 </body>
 </html>
-
-
-
