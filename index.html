@@ -291,7 +291,44 @@ footer { background:var(--ink); color:var(--paper); padding:22px 0; font-size:13
     .about-feature-grid .intro-media { max-width:none; justify-self:stretch; }
     .about-story .about-lead { margin-top:20px; }
 }
+@media (max-width: 760px) {
 
+    .hero-logo {
+        grid-row: 1;
+        width: clamp(140px, 42vw, 210px);
+        justify-self: center;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .hero {
+        padding: 32px 0 50px;
+    }
+
+    .hero-grid {
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: clamp(40px, 10.5vw, 64px);
+    }
+
+    .nav-links {
+        justify-content: space-between;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+    }
+
+    .header-contact {
+        min-height: 44px;
+    }
+
+    .product-categories {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 <body>
